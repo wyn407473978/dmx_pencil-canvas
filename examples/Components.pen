@@ -1,0 +1,359 @@
+{
+  "version": "2.9",
+  "themes": {
+    "mode": ["light", "dark"],
+    "spacing": ["regular", "condensed"]
+  },
+  "variables": {
+    "color.primary": {
+      "type": "color",
+      "value": [
+        { "value": "#007AFF", "theme": { "mode": "light" } },
+        { "value": "#0A84FF", "theme": { "mode": "dark" } }
+      ]
+    },
+    "color.danger": {
+      "type": "color",
+      "value": "#FF3B30"
+    },
+    "color.success": {
+      "type": "color",
+      "value": "#34C759"
+    },
+    "color.surface": {
+      "type": "color",
+      "value": [
+        { "value": "#FFFFFF", "theme": { "mode": "light" } },
+        { "value": "#1C1C1E", "theme": { "mode": "dark" } }
+      ]
+    },
+    "color.text.primary": {
+      "type": "color",
+      "value": [
+        { "value": "#000000", "theme": { "mode": "light" } },
+        { "value": "#FFFFFF", "theme": { "mode": "dark" } }
+      ]
+    },
+    "color.text.secondary": {
+      "type": "color",
+      "value": "#8E8E93"
+    },
+    "spacing.sm": { "type": "number", "value": 8 },
+    "spacing.md": { "type": "number", "value": 16 },
+    "spacing.lg": { "type": "number", "value": 24 },
+    "radius.sm": { "type": "number", "value": 6 },
+    "radius.md": { "type": "number", "value": 10 },
+    "radius.full": { "type": "number", "value": 9999 }
+  },
+  "children": [
+    {
+      "id": "Button",
+      "type": "frame",
+      "reusable": true,
+      "x": 0,
+      "y": 0,
+      "width": "fit_content",
+      "height": 44,
+      "layout": "horizontal",
+      "gap": 8,
+      "padding": [12, 24, 12, 24],
+      "cornerRadius": "$radius.md",
+      "justifyContent": "center",
+      "alignItems": "center",
+      "fill": "$color.primary",
+      "children": [
+        {
+          "id": "button-icon",
+          "type": "icon_font",
+          "width": 20,
+          "height": 20,
+          "iconFontFamily": "lucide",
+          "icon": "arrow-right",
+          "fill": "#FFFFFF"
+        },
+        {
+          "id": "button-label",
+          "type": "text",
+          "textGrowth": "auto",
+          "content": "按钮",
+          "fontFamily": "SF Pro",
+          "fontSize": 16,
+          "fontWeight": "500",
+          "fill": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "id": "PrimaryButton",
+      "type": "ref",
+      "ref": "Button",
+      "x": 0,
+      "y": 0,
+      "fill": "$color.primary",
+      "descendants": {
+        "button-label": {
+          "content": "主要操作"
+        }
+      }
+    },
+    {
+      "id": "DangerButton",
+      "type": "ref",
+      "ref": "Button",
+      "x": 120,
+      "y": 0,
+      "fill": "$color.danger",
+      "descendants": {
+        "button-icon": {
+          "icon": "trash-2"
+        },
+        "button-label": {
+          "content": "删除"
+        }
+      }
+    },
+    {
+      "id": "SuccessButton",
+      "type": "ref",
+      "ref": "Button",
+      "x": 240,
+      "y": 0,
+      "fill": "$color.success",
+      "descendants": {
+        "button-icon": {
+          "icon": "check"
+        },
+        "button-label": {
+          "content": "确认"
+        }
+      }
+    },
+    {
+      "id": "IconButton",
+      "type": "frame",
+      "reusable": true,
+      "x": 0,
+      "y": 60,
+      "width": 44,
+      "height": 44,
+      "cornerRadius": "$radius.full",
+      "fill": "$color.surface",
+      "stroke": {
+        "align": "center",
+        "thickness": 1,
+        "fill": "#E5E5EA"
+      },
+      "children": [
+        {
+          "id": "icon-btn-icon",
+          "type": "icon_font",
+          "x": 10,
+          "y": 10,
+          "width": 24,
+          "height": 24,
+          "iconFontFamily": "lucide",
+          "icon": "plus",
+          "fill": "$color.primary"
+        }
+      ]
+    },
+    {
+      "id": "NoteCard",
+      "type": "frame",
+      "reusable": true,
+      "x": 0,
+      "y": 120,
+      "width": 358,
+      "height": 80,
+      "layout": "vertical",
+      "gap": 4,
+      "padding": 12,
+      "cornerRadius": "$radius.md",
+      "fill": "$color.surface",
+      "stroke": {
+        "align": "center",
+        "thickness": 0.5,
+        "fill": "#E5E5EA"
+      },
+      "effect": {
+        "type": "shadow",
+        "shadowType": "outer",
+        "offset": { "x": 0, "y": 2 },
+        "spread": 0,
+        "blur": 4,
+        "color": "#00000010"
+      },
+      "children": [
+        {
+          "id": "card-title",
+          "type": "text",
+          "x": 24,
+          "y": 24,
+          "width": 320,
+          "textGrowth": "fixed-width",
+          "content": "笔记标题",
+          "fontFamily": "SF Pro",
+          "fontSize": 16,
+          "fontWeight": "600",
+          "fill": "$color.text.primary"
+        },
+        {
+          "id": "card-desc",
+          "type": "text",
+          "x": 24,
+          "y": 48,
+          "width": 320,
+          "textGrowth": "fixed-width",
+          "content": "笔记描述内容...",
+          "fontFamily": "SF Pro",
+          "fontSize": 14,
+          "fill": "$color.text.secondary"
+        }
+      ]
+    },
+    {
+      "id": "SearchBar",
+      "type": "frame",
+      "reusable": true,
+      "x": 0,
+      "y": 220,
+      "width": 358,
+      "height": 36,
+      "layout": "horizontal",
+      "gap": 8,
+      "padding": [0, 12, 0, 12],
+      "cornerRadius": "$radius.sm",
+      "alignItems": "center",
+      "fill": "#F2F2F7",
+      "children": [
+        {
+          "id": "search-icon",
+          "type": "icon_font",
+          "width": 16,
+          "height": 16,
+          "iconFontFamily": "lucide",
+          "icon": "search",
+          "fill": "#8E8E93"
+        },
+        {
+          "id": "search-input",
+          "type": "text",
+          "x": 28,
+          "y": 8,
+          "width": 300,
+          "textGrowth": "fixed-width",
+          "content": "搜索...",
+          "fontFamily": "SF Pro",
+          "fontSize": 17,
+          "fill": "#8E8E93"
+        }
+      ]
+    },
+    {
+      "id": "TabBar",
+      "type": "frame",
+      "reusable": true,
+      "x": 0,
+      "y": 280,
+      "width": 390,
+      "height": 47,
+      "layout": "horizontal",
+      "gap": 0,
+      "justifyContent": "space_around",
+      "alignItems": "center",
+      "fill": "#F9F9F9",
+      "children": [
+        {
+          "id": "tab-item-1",
+          "type": "frame",
+          "width": 60,
+          "height": 44,
+          "layout": "vertical",
+          "gap": 2,
+          "alignItems": "center",
+          "children": [
+            {
+              "id": "tab-icon-1",
+              "type": "icon_font",
+              "width": 24,
+              "height": 24,
+              "iconFontFamily": "lucide",
+              "icon": "file-text",
+              "fill": "$color.primary"
+            },
+            {
+              "id": "tab-label-1",
+              "type": "text",
+              "width": 40,
+              "textGrowth": "fixed-width",
+              "content": "标签1",
+              "fontSize": 10,
+              "fill": "$color.primary"
+            }
+          ]
+        },
+        {
+          "id": "tab-item-2",
+          "type": "frame",
+          "width": 60,
+          "height": 44,
+          "layout": "vertical",
+          "gap": 2,
+          "alignItems": "center",
+          "children": [
+            {
+              "id": "tab-icon-2",
+              "type": "icon_font",
+              "width": 24,
+              "height": 24,
+              "iconFontFamily": "lucide",
+              "icon": "folder",
+              "fill": "$color.text.secondary"
+            },
+            {
+              "id": "tab-label-2",
+              "type": "text",
+              "width": 40,
+              "textGrowth": "fixed-width",
+              "content": "标签2",
+              "fontSize": 10,
+              "fill": "$color.text.secondary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FloatingActionButton",
+      "type": "frame",
+      "reusable": true,
+      "x": 310,
+      "y": 600,
+      "width": 64,
+      "height": 64,
+      "cornerRadius": 32,
+      "fill": "$color.primary",
+      "effect": {
+        "type": "shadow",
+        "shadowType": "outer",
+        "offset": { "x": 0, "y": 4 },
+        "spread": 0,
+        "blur": 12,
+        "color": "#007AFF40"
+      },
+      "children": [
+        {
+          "id": "fab-icon",
+          "type": "icon_font",
+          "x": 20,
+          "y": 20,
+          "width": 24,
+          "height": 24,
+          "iconFontFamily": "lucide",
+          "icon": "plus",
+          "fill": "#FFFFFF"
+        }
+      ]
+    }
+  ]
+}

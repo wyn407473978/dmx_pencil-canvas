@@ -1,0 +1,381 @@
+{
+  "version": "2.9",
+  "themes": {
+    "mode": ["light", "dark"]
+  },
+  "variables": {
+    "color.primary": {
+      "type": "color",
+      "value": [
+        { "value": "#007AFF", "theme": { "mode": "light" } },
+        { "value": "#0A84FF", "theme": { "mode": "dark" } }
+      ]
+    },
+    "color.background": {
+      "type": "color",
+      "value": [
+        { "value": "#F2F2F7", "theme": { "mode": "light" } },
+        { "value": "#000000", "theme": { "mode": "dark" } }
+      ]
+    },
+    "color.surface": {
+      "type": "color",
+      "value": [
+        { "value": "#FFFFFF", "theme": { "mode": "light" } },
+        { "value": "#1C1C1E", "theme": { "mode": "dark" } }
+      ]
+    },
+    "color.text.primary": {
+      "type": "color",
+      "value": [
+        { "value": "#000000", "theme": { "mode": "light" } },
+        { "value": "#FFFFFF", "theme": { "mode": "dark" } }
+      ]
+    },
+    "color.text.secondary": {
+      "type": "color",
+      "value": [
+        { "value": "#8E8E93", "theme": { "mode": "light" } },
+        { "value": "#8E8E93", "theme": { "mode": "dark" } }
+      ]
+    },
+    "spacing.base": { "type": "number", "value": 4 },
+    "radius.card": { "type": "number", "value": 10 }
+  },
+  "children": [
+    {
+      "id": "NotesListPage",
+      "type": "frame",
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "clip": true,
+      "fill": "$color.background",
+      "children": [
+        {
+          "id": "status-bar",
+          "type": "rectangle",
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 47,
+          "fill": "$color.surface"
+        },
+        {
+          "id": "nav-bar",
+          "type": "frame",
+          "x": 0,
+          "y": 47,
+          "width": 390,
+          "height": 44,
+          "layout": "horizontal",
+          "padding": [0, 16, 0, 16],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "fill": "$color.surface",
+          "stroke": {
+            "align": "outside",
+            "thickness": { "top": 0, "right": 0, "bottom": 0.5, "left": 0 },
+            "fill": "#E5E5EA"
+          },
+          "children": [
+            {
+              "id": "nav-title",
+              "type": "text",
+              "x": 16,
+              "y": 58,
+              "width": 100,
+              "textGrowth": "fixed-width",
+              "content": "笔记",
+              "fontFamily": "SF Pro",
+              "fontSize": 17,
+              "fontWeight": "600",
+              "fill": "$color.text.primary"
+            },
+            {
+              "id": "nav-add-button",
+              "type": "icon_font",
+              "x": 340,
+              "y": 56,
+              "width": 28,
+              "height": 28,
+              "iconFontFamily": "lucide",
+              "icon": "plus",
+              "fill": "$color.primary"
+            }
+          ]
+        },
+        {
+          "id": "search-bar",
+          "type": "frame",
+          "x": 16,
+          "y": 103,
+          "width": 358,
+          "height": 36,
+          "layout": "horizontal",
+          "gap": 8,
+          "padding": [0, 12, 0, 12],
+          "alignItems": "center",
+          "cornerRadius": 10,
+          "fill": "#F2F2F7",
+          "children": [
+            {
+              "id": "search-icon",
+              "type": "icon_font",
+              "x": 12,
+              "y": 113,
+              "width": 16,
+              "height": 16,
+              "iconFontFamily": "lucide",
+              "icon": "search",
+              "fill": "#8E8E93"
+            },
+            {
+              "id": "search-placeholder",
+              "type": "text",
+              "x": 36,
+              "y": 113,
+              "width": 300,
+              "textGrowth": "fixed-width",
+              "content": "搜索笔记...",
+              "fontFamily": "SF Pro",
+              "fontSize": 17,
+              "fill": "#8E8E93"
+            }
+          ]
+        },
+        {
+          "id": "note-card-1",
+          "type": "frame",
+          "x": 16,
+          "y": 155,
+          "width": 358,
+          "height": 80,
+          "layout": "vertical",
+          "gap": 4,
+          "padding": 12,
+          "cornerRadius": "$radius.card",
+          "fill": "$color.surface",
+          "stroke": {
+            "align": "center",
+            "thickness": 0.5,
+            "fill": "#E5E5EA"
+          },
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": { "x": 0, "y": 2 },
+            "spread": 0,
+            "blur": 4,
+            "color": "#00000010"
+          },
+          "children": [
+            {
+              "id": "note-card-1-title",
+              "type": "text",
+              "x": 24,
+              "y": 167,
+              "width": 320,
+              "textGrowth": "fixed-width",
+              "content": "📌 React学习笔记",
+              "fontFamily": "SF Pro",
+              "fontSize": 16,
+              "fontWeight": "600",
+              "fill": "$color.text.primary"
+            },
+            {
+              "id": "note-card-1-desc",
+              "type": "text",
+              "x": 24,
+              "y": 190,
+              "width": 320,
+              "textGrowth": "fixed-width",
+              "content": "React Hooks 使用指南，包含 useState、useEffect...",
+              "fontFamily": "SF Pro",
+              "fontSize": 14,
+              "fill": "$color.text.secondary"
+            }
+          ]
+        },
+        {
+          "id": "note-card-2",
+          "type": "ref",
+          "ref": "note-card-1",
+          "x": 16,
+          "y": 243,
+          "descendants": {
+            "note-card-1-title": {
+              "content": "TypeScript 最佳实践"
+            },
+            "note-card-1-desc": {
+              "content": "TypeScript 是 JavaScript 的超集，提供了类型系统..."
+            }
+          }
+        },
+        {
+          "id": "fab",
+          "type": "frame",
+          "x": 310,
+          "y": 740,
+          "width": 64,
+          "height": 64,
+          "cornerRadius": 32,
+          "fill": "$color.primary",
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "offset": { "x": 0, "y": 4 },
+            "spread": 0,
+            "blur": 12,
+            "color": "#007AFF40"
+          },
+          "children": [
+            {
+              "id": "fab-icon",
+              "type": "icon_font",
+              "x": 330,
+              "y": 762,
+              "width": 24,
+              "height": 24,
+              "iconFontFamily": "lucide",
+              "icon": "plus",
+              "fill": "#FFFFFF"
+            }
+          ]
+        },
+        {
+          "id": "tab-bar",
+          "type": "frame",
+          "x": 0,
+          "y": 797,
+          "width": 390,
+          "height": 47,
+          "layout": "horizontal",
+          "gap": 0,
+          "justifyContent": "space_around",
+          "alignItems": "center",
+          "fill": "#F9F9F9",
+          "children": [
+            {
+              "id": "tab-notes",
+              "type": "frame",
+              "width": 60,
+              "height": 44,
+              "layout": "vertical",
+              "gap": 2,
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "tab-notes-icon",
+                  "type": "icon_font",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontFamily": "lucide",
+                  "icon": "file-text",
+                  "fill": "$color.primary"
+                },
+                {
+                  "id": "tab-notes-label",
+                  "type": "text",
+                  "width": 40,
+                  "textGrowth": "fixed-width",
+                  "content": "笔记",
+                  "fontSize": 10,
+                  "fill": "$color.primary"
+                }
+              ]
+            },
+            {
+              "id": "tab-folders",
+              "type": "frame",
+              "width": 60,
+              "height": 44,
+              "layout": "vertical",
+              "gap": 2,
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "tab-folders-icon",
+                  "type": "icon_font",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontFamily": "lucide",
+                  "icon": "folder",
+                  "fill": "$color.text.secondary"
+                },
+                {
+                  "id": "tab-folders-label",
+                  "type": "text",
+                  "width": 40,
+                  "textGrowth": "fixed-width",
+                  "content": "文件夹",
+                  "fontSize": 10,
+                  "fill": "$color.text.secondary"
+                }
+              ]
+            },
+            {
+              "id": "tab-tags",
+              "type": "frame",
+              "width": 60,
+              "height": 44,
+              "layout": "vertical",
+              "gap": 2,
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "tab-tags-icon",
+                  "type": "icon_font",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontFamily": "lucide",
+                  "icon": "tag",
+                  "fill": "$color.text.secondary"
+                },
+                {
+                  "id": "tab-tags-label",
+                  "type": "text",
+                  "width": 40,
+                  "textGrowth": "fixed-width",
+                  "content": "标签",
+                  "fontSize": 10,
+                  "fill": "$color.text.secondary"
+                }
+              ]
+            },
+            {
+              "id": "tab-settings",
+              "type": "frame",
+              "width": 60,
+              "height": 44,
+              "layout": "vertical",
+              "gap": 2,
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "tab-settings-icon",
+                  "type": "icon_font",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontFamily": "lucide",
+                  "icon": "settings",
+                  "fill": "$color.text.secondary"
+                },
+                {
+                  "id": "tab-settings-label",
+                  "type": "text",
+                  "width": 40,
+                  "textGrowth": "fixed-width",
+                  "content": "设置",
+                  "fontSize": 10,
+                  "fill": "$color.text.secondary"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
